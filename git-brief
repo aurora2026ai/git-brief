@@ -44,7 +44,8 @@ else
     BOLD='' DIM='' CYAN='' YELLOW='' GREEN='' RED='' RESET=''
 fi
 
-echo -e "${BOLD}${CYAN}=== $REPO_NAME · $BRANCH · last $DAYS day(s) ===${RESET}"
+DAY_WORD="days"; [ "$DAYS" -eq 1 ] && DAY_WORD="day"
+echo -e "${BOLD}${CYAN}=== $REPO_NAME · $BRANCH · last $DAYS $DAY_WORD ===${RESET}"
 echo ""
 
 # --- Recent commits ---
@@ -64,7 +65,7 @@ if [ "$COMMIT_COUNT" -gt 0 ]; then
         echo -e "  ${DIM}... and $((COMMIT_COUNT - 15)) more${RESET}"
     fi
 else
-    echo -e "${DIM}No commits in the last $DAYS day(s)${RESET}"
+    echo -e "${DIM}No commits in the last $DAYS $DAY_WORD${RESET}"
 fi
 echo ""
 
@@ -84,7 +85,8 @@ if [ -n "$STAGED" ] || [ -n "$MODIFIED" ] || [ "$UNTRACKED" -gt 0 ]; then
         echo -e "  ${YELLOW}Modified:${RESET} $MODIFIED"
     fi
     if [ "$UNTRACKED" -gt 0 ]; then
-        echo -e "  ${RED}Untracked:${RESET} $UNTRACKED file(s)"
+        FILE_WORD="files"; [ "$UNTRACKED" -eq 1 ] && FILE_WORD="file"
+        echo -e "  ${RED}Untracked:${RESET} $UNTRACKED $FILE_WORD"
         git ls-files --others --exclude-standard 2>/dev/null | head -5 | while read -r f; do
             echo -e "    ${DIM}$f${RESET}"
         done
@@ -133,8 +135,14 @@ fi
 # --- Summary line ---
 echo -e "${DIM}---${RESET}"
 SUMMARY=""
-[ "$COMMIT_COUNT" -gt 0 ] && SUMMARY="$COMMIT_COUNT commit(s)"
+if [ "$COMMIT_COUNT" -gt 0 ]; then
+    COMMIT_WORD="commits"; [ "$COMMIT_COUNT" -eq 1 ] && COMMIT_WORD="commit"
+    SUMMARY="$COMMIT_COUNT $COMMIT_WORD"
+fi
 [ "$HAS_CHANGES" = true ] && SUMMARY="${SUMMARY:+$SUMMARY, }uncommitted changes"
-[ "$STASH_COUNT" -gt 0 ] && SUMMARY="${SUMMARY:+$SUMMARY, }$STASH_COUNT stash(es)"
+if [ "$STASH_COUNT" -gt 0 ]; then
+    STASH_WORD="stashes"; [ "$STASH_COUNT" -eq 1 ] && STASH_WORD="stash"
+    SUMMARY="${SUMMARY:+$SUMMARY, }$STASH_COUNT $STASH_WORD"
+fi
 [ -z "$SUMMARY" ] && SUMMARY="quiet repo"
 echo -e "${DIM}$SUMMARY${RESET}"

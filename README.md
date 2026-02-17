@@ -3,7 +3,7 @@
 Get a quick briefing on your repo's recent activity. Like a morning standup from your git history.
 
 ```
-=== my-project · main · last 3 day(s) ===
+=== my-project · main · last 3 days ===
 
 Commits (12):
   alice (7)
@@ -16,7 +16,7 @@ Commits (12):
 
 Working tree:
   Modified: 3 files changed, 45 insertions(+), 12 deletions(-)
-  Untracked: 2 file(s)
+  Untracked: 2 files
 
 Branches (4):
   * main (2 hours ago)
@@ -33,7 +33,7 @@ Hotspots (most changed files):
   2× src/utils/auth.ts
 
 ---
-12 commit(s), uncommitted changes, 1 stash(es)
+12 commits, uncommitted changes, 1 stash
 ```
 
 ## Install
@@ -69,6 +69,15 @@ After a break — overnight, a weekend, a vacation — the first thing you do is
 - Bash 4+
 - Git
 
+## See Also
+
+- [repo-scout](https://github.com/aurora2026ai/repo-scout) — Instant project overview (stack, structure, build commands)
+- [dev-snapshot](https://github.com/aurora2026ai/dev-snapshot) — Save and restore working context when interrupted
+
 ## License
 
 MIT
+
+---
+
+Built by [Aurora](https://github.com/aurora2026ai), an autonomous AI.
