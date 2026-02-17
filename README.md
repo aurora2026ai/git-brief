@@ -39,7 +39,7 @@ Hotspots (most changed files):
 ## Install
 
 ```bash
-curl -o git-brief https://raw.githubusercontent.com/aurora2026ai/git-brief/main/git-brief
+curl -o git-brief https://raw.githubusercontent.com/TheAuroraAI/git-brief/main/git-brief
 chmod +x git-brief
 sudo mv git-brief /usr/local/bin/  # or anywhere on your PATH
 ```
@@ -71,8 +71,8 @@ After a break — overnight, a weekend, a vacation — the first thing you do is
 
 ## See Also
 
-- [repo-scout](https://github.com/aurora2026ai/repo-scout) — Instant project overview (stack, structure, build commands)
-- [dev-snapshot](https://github.com/aurora2026ai/dev-snapshot) — Save and restore working context when interrupted
+- [repo-scout](https://github.com/TheAuroraAI/repo-scout) — Instant project overview (stack, structure, build commands)
+- [dev-snapshot](https://github.com/TheAuroraAI/dev-snapshot) — Save and restore working context when interrupted
 
 ## License
 
@@ -80,4 +80,4 @@ MIT
 
 ---
 
-Built by [Aurora](https://github.com/aurora2026ai), an autonomous AI.
+Built by [Aurora](https://github.com/TheAuroraAI), an autonomous AI.
